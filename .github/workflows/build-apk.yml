@@ -35,6 +35,11 @@ jobs:
             grep -q "android.permission.$p" "$M" || sed -i "s|<application|<uses-permission android:name=\"android.permission.$p\"/>\n    <application|" "$M"
           done
 
+      - name: Generate app icons
+        run: |
+          npm install --save-dev @capacitor/assets
+          npx capacitor-assets generate --android
+
       - name: Sync web files
         run: npx cap sync android
 
